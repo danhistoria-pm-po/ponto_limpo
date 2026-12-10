@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ponto Limpo | Produtos de Limpeza e Descartáveis com Entrega Rápida (Modelo Prisma Digital)</title>
+  <meta name="description" content="Soluções em limpeza doméstica, profissional e descartáveis em Guaratinguetá-SP. Entrega gratuita em toda a cidade para pedidos acima de R$ 25,00. Monte sua cesta pelo WhatsApp!" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Tailwind Theme Configuration -->
+  <script>
+    try {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              display: ['"Fraunces"', 'serif'],
+            },
+            colors: {
+              clean: {
+                50: '#f0fdfa',
+                100: '#ccfbf1',
+                200: '#99f6e4',
+                500: '#0d9488',
+                600: '#0f766e',
+                700: '#115e59',
+                800: '#134e4a',
+                900: '#042f2e',
+              },
+              skyaccent: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                500: '#0284c7',
+                600: '#0369a1',
+                700: '#075985',
+              }
+            }
+          }
+        }
+      };
+    } catch (err) {
+      console.error("Erro ao configurar Tailwind:", err);
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-24 sm:pb-0 selection:bg-clean-100 selection:text-clean-900">
+
+  <!-- Barra Superior de Aviso (Mostruário Prisma Digital) -->
+  <div class="bg-clean-900 text-white text-xs py-2 px-4 text-center">
+    <span class="opacity-90">Modelo demonstrativo de Catálogo + Cesta WhatsApp desenvolvido pela</span>
+    <a href="https://www.prismadigital.net.br" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-clean-200 ml-1">
+      Prisma Digital
+    </a>
+    <span class="hidden sm:inline opacity-75"> • Ideal para comércios de bairro, depósitos e entregas locais</span>
+  </div>
+
+  <!-- Cabeçalho / Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-clean-600 to-skyaccent-600 text-white flex items-center justify-center shadow-sm">
+          <!-- Ícone Brilho / Limpeza -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg text-slate-900 block leading-none">Ponto Limpo</span>
+          <span class="text-[11px] text-clean-700 font-semibold tracking-wide">Limpeza & Descartáveis • Desde 1994</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#catalogo" class="hover:text-clean-600 transition">Catálogo</a>
+        <a href="#kits" class="hover:text-clean-600 transition">Kits Econômicos</a>
+        <a href="#como-funciona" class="hover:text-clean-600 transition">Como Pedir</a>
+        <a href="#empresas" class="hover:text-clean-600 transition">Para Empresas</a>
+        <a href="#faq" class="hover:text-clean-600 transition">Dúvidas</a>
+      </nav>
+
+      <!-- Botão Cesta no Topo -->
+      <button type="button" onclick="abrirCesta()"
+              class="relative inline-flex items-center gap-2 bg-clean-700 hover:bg-clean-800 text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+        </svg>
+        <span>Minha Cesta</span>
+        <span id="badge-qtd-topo" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section (Identidade de Negócio de Bairro Tradicional + Entrega na Cidade) -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-clean-50 via-white to-skyaccent-50 pt-8 pb-14 md:pt-14 md:pb-20 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 bg-white border border-clean-200 text-clean-800 text-xs font-bold px-3 py-1 rounded-full shadow-2xs">
+            📍 Guaratinguetá - SP
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">
+            🏆 Tradição desde 1994
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full">
+            🚚 Entrega Grátis acima de R$ 25,00
+          </span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+          Soluções em limpeza e descartáveis direto na sua porta.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+          Da loja do bairro para todos os cantos de Guaratinguetá. Monte sua cesta com produtos de limpeza concentrados, lavanderia e descartáveis e receba em casa no mesmo dia — <strong>frete grátis em pedidos acima de R$ 25,00</strong>.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+          <a href="#catalogo"
+             class="inline-flex items-center justify-center gap-2 bg-clean-700 hover:bg-clean-800 text-white font-bold px-7 py-4 rounded-xl shadow-md hover:shadow-lg transition text-base">
+            <span>Montar Minha Cesta Agora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="https://wa.me/5512999999999?text=Ol%C3%A1%2C%20Ponto%20Limpo!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold px-6 py-4 rounded-xl transition text-base">
+            <span>Pedir Direto no WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Faixa de Diferenciais Locais -->
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200/80 max-w-xl">
+          <div>
+            <p class="font-display font-bold text-lg sm:text-xl text-clean-800">+30 anos</p>
+            <p class="text-xs text-slate-500">Atendendo famílias e comércios</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg sm:text-xl text-clean-800">Toda a cidade</p>
+            <p class="text-xs text-slate-500">Entrega rápida em todos os bairros</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg sm:text-xl text-clean-800">R$ 25,00</p>
+            <p class="text-xs text-slate-500">Pedido mínimo p/ frete grátis</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Visual Destaque (Estilo Loja de Bairro de Confiança) -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-200 aspect-[4/3.3]">
+          <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=900&q=80"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x740/0f766e/ffffff?text=Ponto+Limpo+Guaratingueta';"
+               alt="Produtos de limpeza organizados e prontos para entrega"
+               class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent flex flex-col justify-end p-5 text-white">
+            <span class="inline-block w-fit bg-emerald-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">
+              Entrega na Cidade Toda
+            </span>
+            <p class="font-display font-bold text-lg leading-snug">
+              Galões econômicos de 5L, linha doméstica e descartáveis
+            </p>
+            <p class="text-xs text-slate-200 mt-1">
+              Pagamento na entrega via Pix, cartão ou dinheiro • Sem taxa acima de R$ 25,00
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Barra de Progresso de Frete Grátis (Motivador de Ticket Médio) -->
+  <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700" id="frete-status-texto">
+        <span>🚚 Adicione <strong>R$ 25,00</strong> na cesta para ganhar <strong>Entrega Grátis</strong> em Guaratinguetá!</span>
+      </div>
+      <div class="w-full sm:w-64 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+        <div id="frete-barra" class="h-full bg-clean-600 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catálogo Interativo com Filtros e Cesta -->
+  <section id="catalogo" class="py-14 md:py-18">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-clean-700 font-bold text-xs uppercase tracking-wider">Catálogo Online • Preços de Loja</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            Escolha seus produtos e monte sua cesta
+          </h2>
+          <p class="text-slate-600 text-sm mt-1">
+            Toque em <strong>+ Adicionar</strong> para incluir os itens. Ao finalizar, enviamos a lista pronta no WhatsApp.
+          </p>
+        </div>
+
+        <!-- Filtro por Categoria -->
+        <div class="flex flex-wrap gap-2" id="filtros-categoria">
+          <button type="button" data-cat="todos" class="cat-btn active bg-clean-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition">Todos</button>
+          <button type="button" data-cat="limpeza" class="cat-btn bg-white hover:bg-clean-50 text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-full transition">Limpeza Pesada & Pisos</button>
+          <button type="button" data-cat="lavanderia" class="cat-btn bg-white hover:bg-clean-50 text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-full transition">Lavanderia (5L)</button>
+          <button type="button" data-cat="descartaveis" class="cat-btn bg-white hover:bg-clean-50 text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-full transition">Descartáveis & Papéis</button>
+        </div>
+      </div>
+
+      <!-- Grid de Produtos -->
+      <div id="grid-produtos" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Kits Econômicos (Combos que já atingem R$ 25,00+) -->
+  <section id="kits" class="py-14 md:py-18 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-skyaccent-600 font-bold text-xs uppercase tracking-wider">Mais Pedidos do Bairro</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          Kits prontos com Entrega Grátis garantida
+        </h2>
+        <p class="text-slate-600 text-sm mt-1">
+          Combinações práticas para a semana ou para o mês inteiro, já acima do valor mínimo de R$ 25,00.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6" id="grid-kits">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Como Funciona a Entrega Local -->
+  <section id="como-funciona" class="py-14 md:py-18 bg-clean-50/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-clean-700 font-bold text-xs uppercase tracking-wider">Simples e Rápido</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          Como funciona o pedido pelo nosso catálogo
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
+          <div class="w-9 h-9 rounded-xl bg-clean-100 text-clean-800 font-extrabold flex items-center justify-center mb-3">1</div>
+          <h3 class="font-bold text-slate-900 text-base mb-1">Monte sua cesta online</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Escolha os produtos avulsos ou kits econômicos. Acima de <strong>R$ 25,00</strong> a entrega é gratuita em toda Guaratinguetá.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
+          <div class="w-9 h-9 rounded-xl bg-clean-100 text-clean-800 font-extrabold flex items-center justify-center mb-3">2</div>
+          <h3 class="font-bold text-slate-900 text-base mb-1">Envie para o nosso WhatsApp</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Com um clique, o resumo organizado do seu pedido vai direto para o atendimento da loja, sem precisar baixar aplicativo.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs">
+          <div class="w-9 h-9 rounded-xl bg-clean-100 text-clean-800 font-extrabold flex items-center justify-center mb-3">3</div>
+          <h3 class="font-bold text-slate-900 text-base mb-1">Receba e pague na entrega</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Nosso entregador leva até o seu endereço e você paga na hora via Pix, cartão de débito/crédito ou dinheiro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atendimento para Empresas, Condomínios e Comércios -->
+  <section id="empresas" class="py-14 bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-gradient-to-r from-clean-800 to-skyaccent-700 rounded-2xl p-6 sm:p-10 text-white grid md:grid-cols-12 gap-8 items-center shadow-md">
+        <div class="md:col-span-8 space-y-3">
+          <span class="inline-block bg-white/15 text-white text-xs font-bold px-3 py-1 rounded-full">
+            Atendimento Corporativo Local
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">
+            Abasteça seu comércio, clínica, escola ou condomínio
+          </h2>
+          <p class="text-clean-50 text-sm sm:text-base leading-relaxed">
+            Fornecemos bombonas de 5L e 20L, papel toalha interfolha, papel higiênico institucional, sacos de lixo reforçados e descartáveis com emissão de Nota Fiscal e entrega programada em toda a cidade.
+          </p>
+        </div>
+        <div class="md:col-span-4 flex md:justify-end">
+          <a href="https://wa.me/5512999999999?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20cota%C3%A7%C3%A3o%20de%20limpeza%20e%20descart%C3%A1veis%20para%20empresa%2Fcondom%C3%ADnio."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-4 rounded-xl shadow transition text-sm sm:text-base w-full md:w-auto">
+            <span>Cotar para Empresa</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-14 md:py-18 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8">
+        <span class="text-clean-700 font-bold text-xs uppercase tracking-wider">Dúvidas Frequentes</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+          Entregas, pagamentos e pedidos
+        </h2>
+      </div>
+      <div id="faq-container" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Rodapé + Banner Mostruário Prisma Digital -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-12 px-4">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-2xl">
+          <p class="text-white font-display font-bold text-base">
+            Tem um comércio de bairro e quer vender pelo WhatsApp assim?
+          </p>
+          <p class="text-slate-300 leading-relaxed">
+            Este catálogo interativo é um modelo demonstrativo da <strong>Prisma Digital</strong> (inspirado nos projetos <em>Serra dos Alves</em> e <em>Las Frutas</em>). Personalizamos com sua logo, seus produtos, regras de frete da sua cidade e entrega em até 72h.
+          </p>
+        </div>
+        <a href="https://www.prismadigital.net.br" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 bg-clean-600 hover:bg-clean-500 text-white font-bold px-5 py-3 rounded-xl transition">
+          Criar meu Catálogo na Prisma Digital →
+        </a>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800/80 pt-6">
+        <div>
+          <p class="text-slate-300 font-semibold">Ponto Limpo — Soluções em Limpeza e Descartáveis (Modelo Demonstrativo)</p>
+          <p class="mt-0.5">Rua Conselheiro Rodrigues Alves, 310 – Centro, Guaratinguetá – SP • Desde 1994</p>
+        </div>
+        <p>
+          Desenvolvido por
+          <a href="https://www.prismadigital.net.br" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline">
+            Prisma Digital
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra Flutuante Inferior (Resumo da Cesta Mobile/Desktop) -->
+  <div id="barra-cesta-flutuante" class="fixed bottom-4 left-4 right-4 z-40 max-w-2xl mx-auto hidden">
+    <button type="button" onclick="abrirCesta()"
+            class="w-full bg-clean-800 hover:bg-clean-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-clean-600 flex items-center justify-between transition">
+      <div class="flex items-center gap-3">
+        <span id="float-qtd" class="bg-amber-400 text-slate-950 font-extrabold text-xs px-2.5 py-1 rounded-full">0 itens</span>
+        <span class="text-sm font-semibold">Ver Cesta e Finalizar</span>
+      </div>
+      <div class="text-right">
+        <span id="float-total" class="font-extrabold text-base">R$ 0,00</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Modal / Gaveta Lateral da Cesta de Compras -->
+  <div id="modal-cesta" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs" onclick="fecharCesta()"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-lg text-slate-900">Sua Cesta Ponto Limpo</h3>
+          <p class="text-xs text-slate-500">Entrega Grátis em Guaratinguetá acima de R$ 25,00</p>
+        </div>
+        <button type="button" onclick="fecharCesta()" class="p-2 text-slate-500 hover:text-slate-900 text-xl font-bold" aria-label="Fechar cesta">✕</button>
+      </div>
+
+      <!-- Status Frete dentro do Modal -->
+      <div id="modal-frete-aviso" class="px-5 py-2.5 bg-clean-50 border-b border-clean-100 text-xs font-semibold text-clean-900">
+        Faltam R$ 25,00 para Entrega Grátis!
+      </div>
+
+      <!-- Lista de Itens -->
+      <div id="lista-itens-cesta" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <p class="text-sm text-slate-500 text-center py-10">Sua cesta ainda está vazia. Adicione produtos do catálogo!</p>
+      </div>
+
+      <!-- Dados Rápidos de Entrega -->
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <!-- Caixa de Feedback Inline (Substitui alert()) -->
+        <div id="cesta-feedback" class="hidden px-3 py-2 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold">
+          Adicione pelo menos um produto na cesta antes de enviar.
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="cliente-bairro" placeholder="Seu bairro (ex: Pedregulho)"
+                 class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-clean-600" />
+          <select id="cliente-pagamento"
+                  class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-clean-600">
+            <option value="Pix na entrega">Pix na entrega</option>
+            <option value="Cartão na entrega">Cartão na entrega</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between text-sm pt-1">
+          <span class="text-slate-600 font-medium">Subtotal dos produtos:</span>
+          <span id="modal-subtotal" class="font-extrabold text-lg text-slate-900">R$ 0,00</span>
+        </div>
+
+        <button type="button" onclick="enviarPedidoWhatsApp()"
+                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+          <span>Enviar Pedido no WhatsApp</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts de Catálogo, Cesta Interativa e Gerador de Pedido WhatsApp -->
+  <script>
+    const WHATSAPP_NUMBER = "5512999999999";
+    const MINIMO_FRETE_GRATIS = 25.00;
+
+    const produtos = [
+      {
+        id: "sabao-5l",
+        nome: "Lava-Roupas Líquido Concentrado 5L",
+        categoria: "lavanderia",
+        detalhe: "Rende até 50 lavagens • Perfume suave",
+        preco: 24.90,
+        badge: "Campeão de vendas"
+      },
+      {
+        id: "amaciante-5l",
+        nome: "Amaciante Azul Perfumado 5L",
+        categoria: "lavanderia",
+        detalhe: "Maciez prolongada e fácil de passar",
+        preco: 16.50,
+        badge: "Econômico 5L"
+      },
+      {
+        id: "agua-sanitaria-5l",
+        nome: "Água Sanitária Cloro Ativo 5L",
+        categoria: "limpeza",
+        detalhe: "Ação bactericida para quintais, banheiros e roupas",
+        preco: 11.90,
+        badge: "Uso geral"
+      },
+      {
+        id: "desinfetante-5l",
+        nome: "Desinfetante Eucalipto / Lavanda 5L",
+        categoria: "limpeza",
+        detalhe: "Perfume duradouro e limpeza profunda de pisos",
+        preco: 13.50,
+        badge: "2 fragrâncias"
+      },
+      {
+        id: "detergente-5l",
+        nome: "Detergente Neutro Biodegradável 5L",
+        categoria: "limpeza",
+        detalhe: "Alto poder desengordurante sem agredir as mãos",
+        preco: 14.90,
+        badge: "Cozinha"
+      },
+      {
+        id: "multiuso-2l",
+        nome: "Limpador Multiuso Tradicional 2L",
+        categoria: "limpeza",
+        detalhe: "Ideal para bancadas, azulejos, fogão e geladeira",
+        preco: 9.80,
+        badge: "Prático"
+      },
+      {
+        id: "saco-lixo-100l",
+        nome: "Saco de Lixo Reforçado 100L (c/ 30 un.)",
+        categoria: "descartaveis",
+        detalhe: "Polietileno resistente • Não rasga fácil",
+        preco: 15.90,
+        badge: "Reforçado"
+      },
+      {
+        id: "papel-toalha-1000",
+        nome: "Papel Toalha Interfolha Branco (1.000 fls)",
+        categoria: "descartaveis",
+        detalhe: "2 dobras • Alta absorção para casa ou comércio",
+        preco: 18.50,
+        badge: "Linha Institucional"
+      }
+    ];
+
+    const kits = [
+      {
+        id: "kit-lavanderia",
+        nome: "Combo Lavanderia Completa (15 Litros)",
+        itens: "1 Lava-Roupas 5L + 1 Amaciante 5L + 1 Água Sanitária 5L",
+        preco: 49.90,
+        economia: "Economize R$ 3,40 + Frete Grátis"
+      },
+      {
+        id: "kit-casa-limpa",
+        nome: "Combo Casa Brilhando (Essencial)",
+        itens: "1 Desinfetante 5L + 1 Detergente 5L + 1 Multiuso 2L",
+        preco: 35.90,
+        economia: "Já ganha Entrega Grátis!"
+      },
+      {
+        id: "kit-comercio",
+        nome: "Combo Escritório & Comércio",
+        itens: "1 Papel Toalha 1.000 fls + 1 Saco Lixo 100L + 1 Desinfetante 5L",
+        preco: 44.90,
+        economia: "Ideal para clínicas e lojas"
+      }
+    ];
+
+    const faqs = [
+      {
+        pergunta: "Qual o valor mínimo para ter entrega gratuita?",
+        resposta: "Em compras a partir de R$ 25,00, a entrega é 100% gratuita em qualquer bairro de Guaratinguetá. Para pedidos abaixo de R$ 25,00, consultamos uma pequena taxa de deslocamento conforme o bairro."
+      },
+      {
+        pergunta: "Qual o prazo de entrega após enviar o pedido no WhatsApp?",
+        resposta: "Pedidos confirmados até as 16h30 são entregues no mesmo dia (geralmente entre 40 minutos e 2 horas, conforme a rota do bairro). Pedidos após esse horário saem na primeira rota da manhã seguinte."
+      },
+      {
+        pergunta: "Quais formas de pagamento vocês aceitam?",
+        resposta: "Você paga somente no ato da entrega: aceitamos Pix, cartões de débito, crédito e dinheiro (informe se precisar de troco)."
+      },
+      {
+        pergunta: "Vocês vendem galões lacrados e produtos com registro na Anvisa?",
+        resposta: "Sim! Trabalhamos apenas com fornecedores certificados e produtos devidamente notificados/registrados na Anvisa, garantindo segurança para sua família e eficiência real na limpeza."
+      }
+    ];
+
+    // Estado da Cesta: { id: { id, nome, preco, qtd } }
+    let cesta = {};
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function adicionarItem(id, nome, preco) {
+      try {
+        if (!cesta[id]) {
+          cesta[id] = { id, nome, preco, qtd: 0 };
+        }
+        cesta[id].qtd += 1;
+        const feedbackEl = document.getElementById("cesta-feedback");
+        if (feedbackEl) feedbackEl.classList.add("hidden");
+        atualizarInterfaceCesta();
+      } catch (err) {
+        console.error("Erro ao adicionar item:", err);
+      }
+    }
+
+    function alterarQtd(id, delta) {
+      try {
+        if (!cesta[id]) return;
+        cesta[id].qtd += delta;
+        if (cesta[id].qtd <= 0) {
+          delete cesta[id];
+        }
+        atualizarInterfaceCesta();
+      } catch (err) {
+        console.error("Erro ao alterar quantidade:", err);
+      }
+    }
+
+    function atualizarInterfaceCesta() {
+      const itensArray = Object.values(cesta);
+      const totalQtd = itensArray.reduce((acc, item) => acc + item.qtd, 0);
+      const subtotal = itensArray.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+
+      // Badges
+      document.getElementById("badge-qtd-topo").textContent = totalQtd;
+      document.getElementById("float-qtd").textContent = `${totalQtd} ${totalQtd === 1 ? "item" : "itens"}`;
+      document.getElementById("float-total").textContent = formatarMoeda(subtotal);
+      document.getElementById("modal-subtotal").textContent = formatarMoeda(subtotal);
+
+      // Barra flutuante inferior
+      const barraFloat = document.getElementById("barra-cesta-flutuante");
+      if (totalQtd > 0) {
+        barraFloat.classList.remove("hidden");
+      } else {
+        barraFloat.classList.add("hidden");
+      }
+
+      // Barra de progresso Frete Grátis
+      const progresso = Math.min((subtotal / MINIMO_FRETE_GRATIS) * 100, 100);
+      const barra = document.getElementById("frete-barra");
+      const textoFrete = document.getElementById("frete-status-texto");
+      const modalFrete = document.getElementById("modal-frete-aviso");
+
+      barra.style.width = `${progresso}%`;
+
+      if (subtotal >= MINIMO_FRETE_GRATIS) {
+        barra.classList.remove("bg-clean-600");
+        barra.classList.add("bg-emerald-500");
+        const msgOk = `✅ <strong>Parabéns!</strong> Seu pedido atingiu <strong>Entrega Grátis</strong> em toda Guaratinguetá!`;
+        textoFrete.innerHTML = msgOk;
+        modalFrete.innerHTML = msgOk;
+        modalFrete.className = "px-5 py-2.5 bg-emerald-50 border-b border-emerald-200 text-xs font-semibold text-emerald-900";
+      } else {
+        barra.classList.add("bg-clean-600");
+        barra.classList.remove("bg-emerald-500");
+        const falta = formatarMoeda(MINIMO_FRETE_GRATIS - subtotal);
+        const msgFalta = `🚚 Adicione mais <strong>${falta}</strong> para ganhar <strong>Entrega Grátis</strong> (acima de R$ 25,00).`;
+        textoFrete.innerHTML = msgFalta;
+        modalFrete.innerHTML = msgFalta;
+        modalFrete.className = "px-5 py-2.5 bg-clean-50 border-b border-clean-100 text-xs font-semibold text-clean-900";
+      }
+
+      // Renderizar lista dentro do modal
+      const listaEl = document.getElementById("lista-itens-cesta");
+      if (itensArray.length === 0) {
+        listaEl.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Sua cesta ainda está vazia. Adicione produtos do catálogo!</p>`;
+        return;
+      }
+
+      listaEl.innerHTML = itensArray.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
+          <div class="min-w-0">
+            <p class="font-bold text-slate-900 text-xs sm:text-sm truncate">${item.nome}</p>
+            <p class="text-xs text-clean-700 font-semibold">${formatarMoeda(item.preco)} un. • Sub: ${formatarMoeda(item.preco * item.qtd)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="alterarQtd('${item.id}', -1)"
+                    class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">−</button>
+            <span class="text-xs font-extrabold w-5 text-center">${item.qtd}</span>
+            <button type="button" onclick="alterarQtd('${item.id}', 1)"
+                    class="w-7 h-7 rounded-lg bg-clean-700 text-white font-bold hover:bg-clean-800">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function abrirCesta() {
+      document.getElementById("modal-cesta").classList.remove("hidden");
+    }
+
+    function fecharCesta() {
+      document.getElementById("modal-cesta").classList.add("hidden");
+    }
+
+    function enviarPedidoWhatsApp() {
+      try {
+        const itensArray = Object.values(cesta);
+        const feedbackEl = document.getElementById("cesta-feedback");
+
+        if (itensArray.length === 0) {
+          if (feedbackEl) feedbackEl.classList.remove("hidden");
+          return;
+        }
+
+        if (feedbackEl) feedbackEl.classList.add("hidden");
+
+        const subtotal = itensArray.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+        const bairro = document.getElementById("cliente-bairro").value.trim() || "A informar";
+        const pagamento = document.getElementById("cliente-pagamento").value;
+        const freteTexto = subtotal >= MINIMO_FRETE_GRATIS
+          ? "GRÁTIS (pedido acima de R$ 25,00)"
+          : "A consultar (pedido abaixo de R$ 25,00)";
+
+        const linhasItens = itensArray
+          .map(i => `• ${i.qtd}x ${i.nome} — ${formatarMoeda(i.preco * i.qtd)}`)
+          .join("\n");
+
+        const mensagem = `Olá, *Ponto Limpo*! Gostaria de fazer um pedido pelo catálogo online:\n\n` +
+          `${linhasItens}\n\n` +
+          `*Subtotal:* ${formatarMoeda(subtotal)}\n` +
+          `*Entrega:* ${freteTexto}\n` +
+          `*Bairro:* ${bairro}\n` +
+          `*Pagamento:* ${pagamento}`;
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      } catch (err) {
+        console.error("Erro ao gerar pedido WhatsApp:", err);
+      }
+    }
+
+    // Renderizar Produtos com Filtro
+    function renderizarProdutos(filtro = "todos") {
+      const grid = document.getElementById("grid-produtos");
+      const filtrados = filtro === "todos" ? produtos : produtos.filter(p => p.categoria === filtro);
+
+      grid.innerHTML = filtrados.map(prod => `
+        <div class="bg-white border border-slate-200/90 hover:border-clean-300 rounded-2xl p-5 flex flex-col justify-between shadow-2xs hover:shadow-md transition">
+          <div>
+            <span class="inline-block text-[11px] font-bold text-clean-800 bg-clean-100 px-2.5 py-0.5 rounded-full mb-2.5">
+              ${prod.badge}
+            </span>
+            <h3 class="font-bold text-slate-900 text-base leading-snug mb-1.5">${prod.nome}</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">${prod.detalhe}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] text-slate-400 block leading-none">Por apenas</span>
+              <span class="font-display font-bold text-lg text-slate-900">${formatarMoeda(prod.preco)}</span>
+            </div>
+            <button type="button" onclick="adicionarItem('${prod.id}', '${prod.nome.replace(/'/g, "\\'")}', ${prod.preco})"
+                    class="bg-clean-700 hover:bg-clean-800 active:scale-95 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
+              + Adicionar
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Renderizar Kits
+    function renderizarKits() {
+      const gridKits = document.getElementById("grid-kits");
+      gridKits.innerHTML = kits.map(kit => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full mb-3">
+              ${kit.economia}
+            </span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">${kit.nome}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">${kit.itens}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between">
+            <span class="font-display font-bold text-xl text-clean-800">${formatarMoeda(kit.preco)}</span>
+            <button type="button" onclick="adicionarItem('${kit.id}', '${kit.nome.replace(/'/g, "\\'")}', ${kit.preco}); abrirCesta();"
+                    class="bg-skyaccent-600 hover:bg-skyaccent-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+              Adicionar Combo
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Renderizar FAQ
+    function renderizarFaq() {
+      const container = document.getElementById("faq-container");
+      container.innerHTML = faqs.map((item, idx) => `
+        <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+          <button type="button" data-faq-toggle="${idx}"
+                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50 transition">
+            <span>${item.pergunta}</span>
+            <span class="text-clean-700 font-bold text-lg shrink-0" id="faq-icon-${idx}">+</span>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            ${item.resposta}
+          </div>
+        </div>
+      `).join("");
+
+      container.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-faq-toggle]");
+        if (!btn) return;
+        const idx = btn.getAttribute("data-faq-toggle");
+        const body = document.getElementById(`faq-body-${idx}`);
+        const icon = document.getElementById(`faq-icon-${idx}`);
+        const isHidden = body.classList.contains("hidden");
+        body.classList.toggle("hidden");
+        icon.textContent = isHidden ? "−" : "+";
+      });
+    }
+
+    // Eventos dos botões de categoria
+    document.getElementById("filtros-categoria").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = "cat-btn bg-white hover:bg-clean-50 text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-full transition";
+      });
+      btn.className = "cat-btn active bg-clean-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition";
+      renderizarProdutos(btn.getAttribute("data-cat"));
+    });
+
+    // Inicializar
+    renderizarProdutos();
+    renderizarKits();
+    renderizarFaq();
+  </script>
+</body>
+</html>
