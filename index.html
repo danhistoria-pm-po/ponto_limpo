@@ -26,14 +26,15 @@
             },
             colors: {
               clean: {
-                50: '#f0fdfa',
-                100: '#ccfbf1',
-                200: '#99f6e4',
-                500: '#0d9488',
-                600: '#0f766e',
-                700: '#115e59',
-                800: '#134e4a',
-                900: '#042f2e',
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                500: '#2563eb',
+                600: '#1d4ed8',
+                700: '#1e40af',
+                800: '#1e3a8a',
+                900: '#172554',
               },
               skyaccent: {
                 50: '#f0f9ff',
@@ -110,7 +111,7 @@
           <span class="inline-flex items-center gap-1.5 bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">
             🏆 Tradição desde 1994
           </span>
-          <span class="inline-flex items-center gap-1.5 bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full">
+          <span class="inline-flex items-center gap-1.5 bg-blue-100 border border-blue-200 text-blue-900 text-xs font-bold px-3 py-1 rounded-full">
             🚚 Entrega Grátis acima de R$ 25,00
           </span>
         </div>
@@ -161,7 +162,7 @@
                alt="Produtos de limpeza organizados e prontos para entrega"
                class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent flex flex-col justify-end p-5 text-white">
-            <span class="inline-block w-fit bg-emerald-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">
+            <span class="inline-block w-fit bg-blue-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">
               Entrega na Cidade Toda
             </span>
             <p class="font-display font-bold text-lg leading-snug">
@@ -401,7 +402,7 @@
         </div>
 
         <button type="button" onclick="enviarPedidoWhatsApp()"
-                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3.5 px-5 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
           <span>Enviar Pedido no WhatsApp</span>
           <span>→</span>
         </button>
@@ -587,14 +588,14 @@
 
       if (subtotal >= MINIMO_FRETE_GRATIS) {
         barra.classList.remove("bg-clean-600");
-        barra.classList.add("bg-emerald-500");
+        barra.classList.add("bg-blue-500");
         const msgOk = `✅ <strong>Parabéns!</strong> Seu pedido atingiu <strong>Entrega Grátis</strong> em toda Guaratinguetá!`;
         textoFrete.innerHTML = msgOk;
         modalFrete.innerHTML = msgOk;
-        modalFrete.className = "px-5 py-2.5 bg-emerald-50 border-b border-emerald-200 text-xs font-semibold text-emerald-900";
+        modalFrete.className = "px-5 py-2.5 bg-blue-50 border-b border-blue-200 text-xs font-semibold text-blue-900";
       } else {
         barra.classList.add("bg-clean-600");
-        barra.classList.remove("bg-emerald-500");
+        barra.classList.remove("bg-blue-500");
         const falta = formatarMoeda(MINIMO_FRETE_GRATIS - subtotal);
         const msgFalta = `🚚 Adicione mais <strong>${falta}</strong> para ganhar <strong>Entrega Grátis</strong> (acima de R$ 25,00).`;
         textoFrete.innerHTML = msgFalta;
@@ -705,7 +706,7 @@
       gridKits.innerHTML = kits.map(kit => `
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
           <div>
-            <span class="inline-block text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full mb-3">
+            <span class="inline-block text-[11px] font-extrabold text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full mb-3">
               ${kit.economia}
             </span>
             <h3 class="font-display font-bold text-lg text-slate-900 mb-2">${kit.nome}</h3>
